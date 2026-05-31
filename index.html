@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Homunculus · Modern Alchemy Lab</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #061b10;
+            color: #f2fff2;
+            font-family: 'VT323', 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image:
+                radial-gradient(ellipse at 20% 30%, rgba(30,80,30,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(20,60,40,0.12) 0%, transparent 60%),
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(60,140,60,0.03) 40px, rgba(60,140,60,0.03) 41px);
+        }
+
+        .container { max-width: 800px; width: 100%; padding: 20px; }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+            margin: 20px 0 30px;
+            background: linear-gradient(180deg, #0d351e, #0b2f1c, #092816);
+            border: 3px solid #2a6a3a;
+            box-shadow: 6px 6px 0 #041a0e, inset 0 0 40px rgba(124,255,138,0.05);
+            position: relative;
+            overflow: hidden;
+            image-rendering: pixelated;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent 95%, rgba(124,255,138,0.03) 95%), linear-gradient(0deg, transparent 95%, rgba(124,255,138,0.03) 95%);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .hero-icon { font-size: 64px; filter: drop-shadow(0 0 15px rgba(124,255,138,0.3)); }
+
+        .hero-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 22px;
+            color: #f2fff2;
+            text-shadow: 3px 3px 0 #041a0e, 0 0 20px rgba(124,255,138,0.2);
+            margin: 15px 0 8px;
+            letter-spacing: 3px;
+        }
+
+        .hero-sub {
+            font-size: 22px;
+            color: #9ee89f;
+            margin: 5px 0;
+            letter-spacing: 1px;
+        }
+
+        .hero-meta {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: #5a9a5a;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .section-label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 12px;
+            color: #7cff8a;
+            text-shadow: 2px 2px 0 #041a0e;
+            margin: 30px 0 15px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #2a6a3a;
+        }
+
+        .about-card {
+            background: rgba(8,36,20,0.5);
+            border: 2px solid #2a6a3a;
+            padding: 20px;
+            box-shadow: 4px 4px 0 #041a0e;
+            font-size: 18px;
+            color: #9ee89f;
+            line-height: 1.6;
+        }
+
+        .about-card .highlight { color: #7cff8a; }
+        .about-card .accent { color: #f0d060; }
+
+        .project-grid { display: grid; gap: 12px; }
+
+        .project-card {
+            background: linear-gradient(135deg, #0b2f1c, #123f28);
+            border: 2px solid #2a6a3a;
+            padding: 18px 20px;
+            box-shadow: 4px 4px 0 #041a0e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.15s;
+            cursor: pointer;
+            text-decoration: none;
+            color: #f2fff2;
+        }
+
+        .project-card:hover {
+            border-color: #7cff8a;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 #041a0e;
+            background: linear-gradient(135deg, #123f28, #1a4f32);
+        }
+
+        .project-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #041a0e;
+        }
+
+        .project-left { display: flex; flex-direction: column; gap: 4px; }
+
+        .project-name {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            color: #7cff8a;
+            letter-spacing: 1px;
+        }
+
+        .project-desc { font-size: 16px; color: #9ee89f; }
+
+        .project-status {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            padding: 4px 8px;
+            border: 1px solid #2a6a3a;
+            white-space: nowrap;
+        }
+
+        .status-online { color: #7ec850; border-color: #7ec850; }
+        .status-offline { color: #5a9a5a; border-color: #2a6a3a; }
+
+        .divider {
+            height: 6px;
+            background: repeating-linear-gradient(90deg, #2a6a3a 0px, #2a6a3a 6px, transparent 6px, transparent 12px);
+            margin: 25px 0;
+        }
+
+        .footer { text-align: center; padding: 20px 0; font-size: 16px; color: #5a9a5a; }
+        .footer .pixel { font-family: 'Press Start 2P', monospace; font-size: 8px; opacity: 0.5; margin-top: 10px; }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 16px; }
+            .hero-sub { font-size: 18px; }
+            .project-name { font-size: 9px; }
+            .project-desc { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-icon">⚗️</div>
+            <h1 class="hero-title">Homunculus</h1>
+            <p class="hero-sub">Modern Alchemy Lab</p>
+            <p class="hero-meta">🧬 vibecoding · bioinfo · side projects</p>
+        </div>
+
+        <div class="section-label">🧪 ABOUT</div>
+        <div class="about-card">
+            <p>
+                Just a <span class="highlight">biology student</span> who likes to code.<br>
+                This is where I toss my little experiments —<br>
+                some work, some don't, all built with <span class="accent">vibe</span>.
+            </p>
+            <p style="margin-top:12px;color:#5a9a5a;">
+                "alchemy is just chemistry with a better aesthetic."
+            </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-label">🔬 PROJECTS</div>
+        <div class="project-grid" id="project-list"></div>
+
+        <div class="divider"></div>
+
+        <div class="section-label">📡 CONTACT</div>
+        <div class="about-card" style="text-align:center;">
+            <p>
+                <span style="color:#5a9a5a;">GitHub</span>
+                <a href="https://github.com/wdgsw123-a11y" target="_blank" style="color:#7cff8a;text-decoration:none;">wdgsw123-a11y</a>
+            </p>
+            <p style="margin-top:6px;">
+                <span style="color:#5a9a5a;">status</span>
+                <span style="color:#7ec850;"> ● ONLINE</span>
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>🧪 homunculus.eu.org · homemade</p>
+            <p class="pixel">^_^ v1.0 · built with vibe coding</p>
+        </div>
+    </div>
+
+    <script>
+        const projects = [
+            {
+                name: "🌱 ATHA-KO",
+                desc: "Arabidopsis KO predictor — leaf color + transcriptome",
+                url: "https://speak-resolutions-lifetime-hamburg.trycloudflare.com",
+                status: "online"
+            },
+            {
+                name: "🧬 Anti-Correlation TF Finder",
+                desc: "Transcription factor mining · 14 PAP analysis",
+                url: null,
+                status: "offline"
+            },
+            {
+                name: "🌿 3D Arabidopsis",
+                desc: "Interactive 3D plant model · Three.js",
+                url: null,
+                status: "offline"
+            },
+            {
+                name: "⚗️ More to come...",
+                desc: "New projects brewing in the lab",
+                url: null,
+                status: "offline"
+            }
+        ];
+
+        const container = document.getElementById('project-list');
+        projects.forEach(p => {
+            const card = document.createElement('a');
+            card.className = 'project-card';
+            card.href = p.url || '#';
+            if (!p.url) { card.style.cursor = 'default'; card.onclick = (e) => e.preventDefault(); }
+            else { card.target = '_blank'; }
+            const statusClass = p.status === 'online' ? 'status-online' : 'status-offline';
+            const statusText = p.status === 'online' ? '● ONLINE' : '○ OFFLINE';
+            card.innerHTML = `<div class="project-left"><div class="project-name">${p.name}</div><div class="project-desc">${p.desc}</div></div><div class="project-status ${statusClass}">${statusText}</div>`;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
